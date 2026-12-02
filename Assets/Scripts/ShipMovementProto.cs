@@ -29,6 +29,7 @@ public enum AxisControlType
 }
 public class ShipMovementProto : MonoBehaviour
 {
+    public bool ShipControlsDisabled=false;
     [Header("Pitch")]
     public float pitchAccelPerSec = 1.0f;//Pitch acceleration per second
     public float maxPitchVel = 1.0f;//Max Pitch speed, Rad/Sec
@@ -132,12 +133,23 @@ public class ShipMovementProto : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (ShipControlsDisabled)
+        {
+            Cursor.lockState = CursorLockMode.None; //If controls are fully disabled we're in a menu and a cursor might be a good idea.
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked; //If we can control the ship, hide the cursor
+        }
+
         if (resetAction.WasPressedThisFrame())
         {
+            Cursor.lockState = CursorLockMode.None;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
         if (backToMenuAction.WasPressedThisFrame())
         {
+            Cursor.lockState = CursorLockMode.None;
             SceneManager.LoadScene("MainMenu");
         }
     }
@@ -677,7 +689,16 @@ public class ShipMovementProto : MonoBehaviour
 
     void FixedUpdate()
     {
-        Get6DOFControlInputs(out float pitch, out float yaw, out float roll, out float thrust, out float vertical, out float lateral);
+        float pitch = 0;
+        float yaw = 0;
+        float roll = 0;
+        float thrust = 0;
+        float vertical = 0;
+        float lateral = 0;
+        if (!ShipControlsDisabled)
+        {
+            Get6DOFControlInputs(out pitch, out yaw, out roll, out thrust, out vertical, out lateral);
+        }
 
         pitchOverFrames = Mathf.Clamp(pitchOverFrames+pitch*pitchSensitivity, -maxAccumulation, maxAccumulation); ;
         yawOverFrames = Mathf.Clamp(yawOverFrames+yaw*yawSensitivity, -maxAccumulation, maxAccumulation);
@@ -696,7 +717,10 @@ public class ShipMovementProto : MonoBehaviour
         */
         SetLastFrameInputs();
 
-        HandleSpaceBrake(pitch, yaw, roll, thrust, vertical, lateral);
+        if (!ShipControlsDisabled)
+        {
+            HandleSpaceBrake(pitch, yaw, roll, thrust, vertical, lateral);
+        }
 
         ApplyRotationVelChanges();
 

@@ -471,6 +471,13 @@ Initial notes about diploma thesis:
 			>Unacceptable size, files need to be much smaller.
 			>Using GZipStream, the files can be reduced to about 220kB/min
 			>Also added in-code toggle which records purely inputs and omits positions, which has the possibility of decreasing to a third or less.
+				>This will likely be the distributed build config.
+		
+		
+	>TODO BEFORE NEXT ITERATION OR DURING: TEST THE PRESET HANDLING THINGY
+	
+	>TODO BEFORE PUBLISH: DO NOT FORGET TO TURN OFF PRECISE TRACKING TOGGLE
+	
 	
 	>For paper, I ran it through a couple AIs to start with, since they work as search engines. (Similar topics, none quite there):
 	
