@@ -469,7 +469,7 @@ Initial notes about diploma thesis:
 		
 		>Results with basic replays proved successful, but a problem arose: Due to size of plain strings, replay files were sized at about 600kB/minute of flight (Approximate)
 			>Unacceptable size, files need to be much smaller.
-			>Using GZipStream, the files can be reduced to about 220kB/min
+			>Using GZipStream, the files can be reduced to about 210kB/min
 			>Also added in-code toggle which records purely inputs and omits positions, which has the possibility of decreasing to a third or less.
 				>This will likely be the distributed build config.
 		

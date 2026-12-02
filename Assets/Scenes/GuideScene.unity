@@ -3246,7 +3246,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 19.999983, y: -50.00002}
-  m_SizeDelta: {x: 880, y: 125}
+  m_SizeDelta: {x: 800, y: 125}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1618625558
 MonoBehaviour:
@@ -3271,7 +3271,7 @@ MonoBehaviour:
   m_text: <color=orange>Simply pass through all the </color>checkpoints<color=orange>
     (blue rings) with colored insides! Once you've passed through all of them (Indicated
     on the HUD), pass through the red </color>finish <color=orange>ring and you'll
-    get your time measured! Can you get the gold medals?</color>
+    get your time measured!\nCan you beat the author time?</color>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
