@@ -47,6 +47,19 @@ public class ReplayWriter : MonoBehaviour
     {
         
     }
+    /// <summary>
+    /// Tries to force a replay write, but checks if there's anything to write at all first.
+    /// </summary>
+    /// <returns>true if writing a replay was a success, false otherwise.</returns>
+    public bool TryForceReplayWrite()
+    {
+        if (positionFrames.Count > 0)
+        {
+            WriteReplay();
+            return true;
+        }
+        else return false;
+    }
     private void WriteReplay()
     {
         if (levelIdentifier == null)
