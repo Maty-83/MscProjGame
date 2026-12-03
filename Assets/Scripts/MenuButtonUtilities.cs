@@ -20,13 +20,17 @@ public class MenuButtonUtilities: MonoBehaviour
     {
         ReplayWriter.Instance.TryForceReplayWrite();
     }
-    public void ToggleHideMenu()
+    public void ToggleHideMenu(bool hideCursorOnHide=true)
     {
         if (ToggleHideObject != null)
         {
             if (ToggleHideObject.activeSelf) //For this limited usecase, this is enough.
             {
                 ToggleHideObject.SetActive(false);
+                if (hideCursorOnHide)
+                {
+                    Cursor.lockState=CursorLockMode.Locked;
+                }
                 if (ShouldAffectShipControls && movementScript != null)
                 {
                     movementScript.ShipControlsDisabled = false;

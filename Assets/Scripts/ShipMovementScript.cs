@@ -157,7 +157,6 @@ public class ShipMovementScript: MonoBehaviour
             }
             else if (pauseMenu!=null)
             {
-                Cursor.lockState = CursorLockMode.None;
                 pauseMenu.ToggleHideMenu();
             }
             else 
