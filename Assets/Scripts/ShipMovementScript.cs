@@ -29,6 +29,8 @@ public enum AxisControlType
 }
 public class ShipMovementScript: MonoBehaviour
 {
+    public MenuButtonUtilities pauseMenu;
+    public GameObject finishMenu;
     public bool ShipControlsDisabled=false;
     [Header("Pitch")]
     public float pitchAccelPerSec = 1.0f;//Pitch acceleration per second
@@ -149,9 +151,31 @@ public class ShipMovementScript: MonoBehaviour
         }
         if (backToMenuAction.WasPressedThisFrame())
         {
-            //TODO: Swap this for a menu toggler.
+            if (finishMenu != null && LevelManager.Instance.Finished)
+            {
+                //Do nothing, menu automatically activates.
+            }
+            else if (pauseMenu!=null)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                pauseMenu.ToggleHideMenu();
+            }
+            else 
+            {
+                Cursor.lockState = CursorLockMode.None;
+                SceneManager.LoadScene("MainMenu");
+            }
+        }
+
+        if (finishMenu != null && LevelManager.Instance.Finished)
+        {
+            //Try activate finish menu only, lock controls. But unlock mouse.
             Cursor.lockState = CursorLockMode.None;
-            SceneManager.LoadScene("MainMenu");
+            if (!finishMenu.activeInHierarchy)
+            {
+                ShipControlsDisabled = true;
+                finishMenu.SetActive(true);
+            }
         }
     }
     /// <summary>

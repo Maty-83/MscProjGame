@@ -20,7 +20,7 @@ public class MenuButtonUtilities: MonoBehaviour
     {
         ReplayWriter.Instance.TryForceReplayWrite();
     }
-    public void HideMenu()
+    public void ToggleHideMenu()
     {
         if (ToggleHideObject != null)
         {
@@ -35,6 +35,7 @@ public class MenuButtonUtilities: MonoBehaviour
             else
             {
                 ToggleHideObject.SetActive(true);
+                Cursor.lockState = CursorLockMode.None;//Fallback so we don't forget to deactivate cursor locks.
                 if (ShouldAffectShipControls && movementScript != null)
                 {
                     movementScript.ShipControlsDisabled = true;

@@ -1165,7 +1165,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8324885938366245362}
         m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
-        m_MethodName: HideMenu
+        m_MethodName: ToggleHideMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1323,6 +1323,7 @@ GameObject:
   - component: {fileID: 6291879229280712327}
   - component: {fileID: 6360704364420938292}
   - component: {fileID: 2048921341988515166}
+  - component: {fileID: 7620527197499170564}
   m_Layer: 0
   m_Name: Text_Cur_Time_Time
   m_TagString: Untagged
@@ -1449,6 +1450,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7620527197499170564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8228815246204748413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7284d478d682ade43b246d98e02d1171, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerRetrieval
+  textToChange: {fileID: 2048921341988515166}
 --- !u!1 &8229055784149111010
 GameObject:
   m_ObjectHideFlags: 0
