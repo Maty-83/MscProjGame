@@ -5,9 +5,10 @@ using UnityEngine.SceneManagement;
 public class MenuButtonUtilities: MonoBehaviour
 {
     public string SceneToLoad;
-    public GameObject ToggleHideObject;
-    
-    public void OnButtonClick()
+    public GameObject ToggleHideObject=null;
+    public bool ShouldAffectShipControls = false;
+    public ShipMovementScript movementScript=null; //Stored reference if we have a movement script
+    public void LoadScene()
     {
         SceneManager.LoadScene(SceneToLoad);
     }
@@ -26,11 +27,23 @@ public class MenuButtonUtilities: MonoBehaviour
             if (ToggleHideObject.activeSelf) //For this limited usecase, this is enough.
             {
                 ToggleHideObject.SetActive(false);
+                if (ShouldAffectShipControls && movementScript != null)
+                {
+                    movementScript.ShipControlsDisabled = false;
+                }
             }
             else
             {
                 ToggleHideObject.SetActive(true);
+                if (ShouldAffectShipControls && movementScript != null)
+                {
+                    movementScript.ShipControlsDisabled = true;
+                }
             }
         }
+    }
+    public void RestartThisLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

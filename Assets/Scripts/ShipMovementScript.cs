@@ -149,6 +149,7 @@ public class ShipMovementScript: MonoBehaviour
         }
         if (backToMenuAction.WasPressedThisFrame())
         {
+            //TODO: Swap this for a menu toggler.
             Cursor.lockState = CursorLockMode.None;
             SceneManager.LoadScene("MainMenu");
         }

@@ -2278,6 +2278,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   SceneToLoad: MainMenu
+  ToggleHideObject: {fileID: 0}
+  ShouldAffectShipControls: 0
+  movementScript: {fileID: 0}
 --- !u!114 &926030355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2323,8 +2326,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 926030354}
-        m_TargetAssemblyTypeName: MainMenuButton, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -743,7 +743,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 969775013493718858}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8324885938366245362}
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: RestartThisLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3275636386661331839
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,7 +876,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5986476009815971682}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8324885938366245362}
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3863066508266198845
 GameObject:
   m_ObjectHideFlags: 0
@@ -978,6 +1002,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6957741279647409342}
+  - component: {fileID: 8324885938366245362}
   m_Layer: 0
   m_Name: PausePrefab
   m_TagString: Untagged
@@ -1001,6 +1026,22 @@ Transform:
   - {fileID: 5283643986552006952}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8324885938366245362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4079801238974483116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d1cfc771bc23af4188d5cf642d20a78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonUtilities
+  SceneToLoad: MainMenu
+  ToggleHideObject: {fileID: 3863066508266198845}
+  ShouldAffectShipControls: 1
+  movementScript: {fileID: 0}
 --- !u!1 &6955583249934222214
 GameObject:
   m_ObjectHideFlags: 0
@@ -1121,7 +1162,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4827878175087417989}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8324885938366245362}
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: HideMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6979949419686108136
 GameObject:
   m_ObjectHideFlags: 0
@@ -1598,7 +1651,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5093031372482826672}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8324885938366245362}
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: SaveReplay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &9114052991210256403
 GameObject:
   m_ObjectHideFlags: 0

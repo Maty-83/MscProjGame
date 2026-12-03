@@ -1523,6 +1523,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuButton
   SceneToLoad: GuideScene
+  ToggleHideObject: {fileID: 0}
+  ShouldAffectShipControls: 0
+  movementScript: {fileID: 0}
 --- !u!114 &577126656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1568,8 +1571,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 577126655}
-        m_TargetAssemblyTypeName: MainMenuButton, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1764,6 +1767,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuButton
   SceneToLoad: 
+  ToggleHideObject: {fileID: 0}
+  ShouldAffectShipControls: 0
+  movementScript: {fileID: 0}
 --- !u!1 &614069451
 GameObject:
   m_ObjectHideFlags: 0
@@ -2676,8 +2682,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 909079610}
-        m_TargetAssemblyTypeName: MainMenuButton, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2738,6 +2744,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   SceneToLoad: FlightTestScene
+  ToggleHideObject: {fileID: 0}
+  ShouldAffectShipControls: 0
+  movementScript: {fileID: 0}
 --- !u!1001 &985013912
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4000,6 +4009,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuButton
   SceneToLoad: LevelTestScene
+  ToggleHideObject: {fileID: 0}
+  ShouldAffectShipControls: 0
+  movementScript: {fileID: 0}
 --- !u!114 &1730461846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4045,8 +4057,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1730461845}
-        m_TargetAssemblyTypeName: MainMenuButton, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_TargetAssemblyTypeName: MenuButtonUtilities, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
