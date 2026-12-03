@@ -2,7 +2,7 @@ using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MainMenuButton: MonoBehaviour
+public class MenuButtonUtilities: MonoBehaviour
 {
     public string SceneToLoad;
     public void OnButtonClick()
@@ -12,5 +12,9 @@ public class MainMenuButton: MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+    public void SaveReplay()//I'm just gonna assume I'm not
+    {
+
     }
 }
