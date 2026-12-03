@@ -27,7 +27,7 @@ public enum AxisControlType
     Throttle
 
 }
-public class ShipMovementProto : MonoBehaviour
+public class ShipMovementScript: MonoBehaviour
 {
     public bool ShipControlsDisabled=false;
     [Header("Pitch")]

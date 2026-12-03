@@ -25,7 +25,7 @@ public class SpeedGauge : MonoBehaviour
     public List<Image> SpeedIndicatorBlips = new List<Image>(); //This is what we'll be coloring based on current velocity
     public List<Image> AccelerationIndicatorBlips = new List<Image>();//If used (We need to solve getting last frame acceleration, but that's just an extra function), it displays how much % thrust is used.
     public GameObject ThrottlePin;//If we set a throttle to exist, the throttle pin becomes visible and indicates to which level throttle is supposed to go.
-    public ShipMovementProto ShipMovementScript;
+    public ShipMovementScript ShipMovementScript;
     /*public GaugeType gaugeType;*/
     public AxisType gaugeAxis;
     public TMP_Text SpeedTextUI;

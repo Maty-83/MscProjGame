@@ -368,7 +368,7 @@ public class ControlsCarrier : MonoBehaviour
     /// </summary>
     /// <param name="movementScript">ShipMovementProto instance</param>
     /// <param name="input">PlayerInput linked to player controls of the movement script</param>
-    public void SetControls(ShipMovementProto movementScript, PlayerInput input)
+    public void SetControls(ShipMovementScript movementScript, PlayerInput input)
     {
         input.actions = this.BindingsCollection;
         

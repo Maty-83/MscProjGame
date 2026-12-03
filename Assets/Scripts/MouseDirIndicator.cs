@@ -9,7 +9,7 @@ public class MouseDirIndicator : MonoBehaviour
     public GameObject PitchTarget;
     public Renderer TransparencyTargetRenderer;
     private Material TransparencyTarget;
-    public ShipMovementProto ShipMovementScript;
+    public ShipMovementScript ShipMovementScript;
     public float xOffsetMult = 0.15f;
     public float yOffsetMult = 0.1f;
     public float OffsetFracToMaxIntensity=0.3f;
