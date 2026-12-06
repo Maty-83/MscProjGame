@@ -480,10 +480,11 @@ Initial notes about diploma thesis:
 		>Class will be needed.
 		
 		>Some sounds I was looking at:
-			>Combo:
-				>https://freesound.org/people/nezuai/sounds/582608/ or https://freesound.org/people/oy8j/sounds/881172/ as entrance, https://freesound.org/people/Brr_Brr_Mew_Effects/sounds/841713/ as exit
+			>UI:
+				>Combo:
+					>Enter/Change:https://pixabay.com/sound-effects/film-special-effects-casual-click-pop-ui-1-262118/
+					>Exit:https://pixabay.com/sound-effects/film-special-effects-casual-click-pop-ui-7-262127/
 				
-				>Other exit sound: https://freesound.org/people/dimapain/sounds/862280/
 			
 			>Start beeps				
 				>This makes a decent combo... https://pixabay.com/sound-effects/film-special-effects-triangle-beep-short-7-185310/ (Or just alone and higher pitch on last)
