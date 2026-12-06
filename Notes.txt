@@ -490,16 +490,47 @@ Initial notes about diploma thesis:
 					>+https://pixabay.com/sound-effects/film-special-effects-beep-329314/
 	
 			>Rocket engine:
+				>Could cut this for RCS https://pixabay.com/music/ambient-space-travellinx27-low-rumble-295793/
 					
 			>Race sountracks (Music is important):
 				>https://freesound.org/people/FoolBoyMedia/sounds/237089/ (Non-commercial, so not ideal)
-				>
+				>https://pixabay.com/music/upbeat-preparing-for-the-fight-383433/
+				>https://pixabay.com/music/beats-light-of-the-star-585040/
+				>https://pixabay.com/music/techno-trance-nebula-636226/ (Sort of more chill, IDK if I want it)
+				>https://pixabay.com/music/future-bass-centuries-future-bass-inspiring-305792/
+				>https://pixabay.com/music/upbeat-confuze-111867/
 				
 			>Checkpoints:
 				>Camera flash sound is the best for this IMO. https://pixabay.com/sound-effects/technology-camera-flash-494027/
 	
 	
 	>TODO BEFORE PUBLISH: DO NOT FORGET TO TURN OFF PRECISE TRACKING TOGGLE
+	
+	>Consultation about the study, notes regarding it.
+		>Testing dynamics rather than HCI precision.
+			>Precision is all good and stuff, but I want dynamics because that's the primary aspect of flight in sims that hasn't been covered by old HCI research.
+		>Two-part study.
+			>Parallel study of hard data (.replay files, might even cobble together a replay player or collision detection soft.) and a questionnaire
+				>I really wanna do a Likert-6 scale (Love me that one since it forces out a bias and requires thinking in the middle)
+			>Primary knowledge we want:
+				>Ease of controls for each scheme
+				>How natural it feels
+				>How easy was the ship to control.
+	
+		>Five control presets, combining multiple aspects (The primary issue)
+			>Keybinds (A/D or Q/E roll vs. lateral being the primary, R/F vs. Space/Ctrl for vertical.
+			>Forwards thrust mode (Direct Damped vs. Throttle)-C vs E:D
+			>Mouse controls (Pitch & Yaw vs. Pitch & Roll on mouse)
+			>Flight assists (If the ship auto-slows without space brake)
+		>Plan is to have three tracks, testing three aspects of dynamic movement:
+			>Manoeuvring in tight spaces, with sharp angles (Like our test track)
+				>This tests the ability of the control scheme to dynamically accelerate and decelerate, while performing rapid course changes.
+			>Long, fast track with small course changes
+				>We're testing how fast you can "chase" in an obstacle field and what impact FA modes have on the flight with this
+			>In-betweeny track with Script-based moving parts, situated around an orbital station
+				>Goal here is seeing ease of reaction and resetting reaction consequences, as well as combining the previous two.
+				
+			>Am I missing something? Should I add something?
 	
 	
 	>For paper, I ran it through a couple AIs to start with, since they work as search engines. (Similar topics, none quite there):
