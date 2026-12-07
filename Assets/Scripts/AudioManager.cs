@@ -18,7 +18,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource musicSource;
     public bool randomizeMusic=true;//If not, we loop over them
     private int curClip = -1;
-    
+    public float musicVolume = 0.5f;
     public bool mutedSFX=false;
     public bool mutedMusic = false;
     #region Singleton Pattern no.3
@@ -65,6 +65,7 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
+            musicSource.volume = musicVolume;
             if (!musicSource.isPlaying)
             {
                 SwapMusicPlaying();
