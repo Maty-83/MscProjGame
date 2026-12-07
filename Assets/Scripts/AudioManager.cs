@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using System.Collections.Generic;
 
 /// <summary>
 /// Primary class for handling any disembodied music. Functions as a fusion of Singleton/Static class so it persists between scenes.
@@ -13,7 +14,13 @@ public class AudioManager : MonoBehaviour
     public AudioSource buttonPositive;
     public AudioSource buttonNegative;
 
-    public bool muted=false;
+    public List<AudioClip> musicClips;
+    public AudioSource musicSource;
+    public bool randomizeMusic=true;//If not, we loop over them
+    private int curClip = -1;
+    
+    public bool mutedSFX=false;
+    public bool mutedMusic = false;
     #region Singleton Pattern no.3
     private static AudioManager instance=null;
 
@@ -52,14 +59,64 @@ public class AudioManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (mutedMusic)
+        {
+            musicSource.Stop();
+        }
+        else
+        {
+            if (!musicSource.isPlaying)
+            {
+                SwapMusicPlaying();
+            }
+        }
+    }
+    /// <summary>
+    /// Swaps music to next in line based on settings in the manager and plays it.
+    /// </summary>
+    public void SwapMusicPlaying()
+    {
+        if (musicClips.Count == 0)
+        {
+            Debug.Log("No music clips, not playing.");
+            return;
+        }
+        if(musicClips.Count == 1)
+        {
+            Debug.Log("Only one music clip, looping.");
+            musicSource.Play();
+        }
+
+        int nextClip = curClip;
+        if (randomizeMusic)
+        {
+            if (curClip == -1)
+            {
+                nextClip = Random.Range(0, musicClips.Count);
+            }
+            else
+            {
+                nextClip = Random.Range(0, musicClips.Count - 1);
+                if (nextClip >= curClip)
+                {
+                    nextClip++; //Offset to exclude cur clip.
+                }
+            }
+        }
+        else
+        {
+            nextClip= (nextClip+1)%musicClips.Count;
+        }
+        musicSource.clip=musicClips[nextClip];
+        curClip = nextClip;
+        musicSource.Play();
     }
     /// <summary>
     /// Plays a specific Audio Source Clip in the Audio Source as One Shot
     /// </summary>
-    public void PlayAudioOneShot(AudioSource AS)
+    public void PlaySFXOneShot(AudioSource AS)
     {
-        if(!muted) AS.PlayOneShot(AS.clip);//This is a weird way to do it, but playing one-shots helps since it allows overlaps from the same source.
+        if(!mutedSFX) AS.PlayOneShot(AS.clip);//This is a weird way to do it, but playing one-shots helps since it allows overlaps from the same source.
     }
 
     public static void PlayCheckpointFlash()
@@ -68,7 +125,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayCheckpointFlashInstance()
     {
-        PlayAudioOneShot(checkpointFlash);
+        PlaySFXOneShot(checkpointFlash);
     }
 
     public static void PlayCountdownBeep()
@@ -77,7 +134,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayCountdownBeepInstance()
     {
-        PlayAudioOneShot(countdownBeep);
+        PlaySFXOneShot(countdownBeep);
     }
 
     public static void PlayStartBeep()
@@ -86,7 +143,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayStartBeepInstance()
     {
-        PlayAudioOneShot(startBeep); //This is a very limiting implementation for a pitch-change beep since it affects playback rate, but that's fine for now.
+        PlaySFXOneShot(startBeep); //This is a very limiting implementation for a pitch-change beep since it affects playback rate, but that's fine for now.
     }
 
     public static void PlayButtonPositive()
@@ -95,7 +152,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayButtonPositiveInstance()
     {
-        PlayAudioOneShot(buttonPositive);
+        PlaySFXOneShot(buttonPositive);
     }
 
     public static void PlayButtonNegative()
@@ -104,7 +161,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayButtonNegativeInstance()
     {
-        PlayAudioOneShot(buttonNegative);
+        PlaySFXOneShot(buttonNegative);
     }
 
     public static void PlayFinishApplause()
@@ -113,6 +170,6 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayFinishApplauseInstance()
     {
-        PlayAudioOneShot(finishApplause);
+        PlaySFXOneShot(finishApplause);
     }
 }
