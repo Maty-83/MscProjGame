@@ -485,6 +485,8 @@ Initial notes about diploma thesis:
 					>Enter/Change:https://pixabay.com/sound-effects/film-special-effects-casual-click-pop-ui-1-262118/
 					>Exit:https://pixabay.com/sound-effects/film-special-effects-casual-click-pop-ui-7-262127/
 				
+					>Enter: https://pixabay.com/sound-effects/film-special-effects-arcade-ui-7-229506/
+					>Exit: https://pixabay.com/sound-effects/film-special-effects-arcade-ui-5-229504/
 			
 			>Start beeps				
 				>This makes a decent combo... https://pixabay.com/sound-effects/film-special-effects-triangle-beep-short-7-185310/ (Or just alone and higher pitch on last)
@@ -503,7 +505,14 @@ Initial notes about diploma thesis:
 				
 			>Checkpoints:
 				>Camera flash sound is the best for this IMO. https://pixabay.com/sound-effects/technology-camera-flash-494027/
+				
+		
+		>Often times, we may wish to play sounds that stay playing between scenes.
+			>As such, a manager was necessary instead of trigger scripting
 	
+	
+	>Optional TODO for later:
+		>Cut the audio properly, so there are no pauses or such.
 	
 	>TODO BEFORE PUBLISH: DO NOT FORGET TO TURN OFF PRECISE TRACKING TOGGLE
 	

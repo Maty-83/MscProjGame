@@ -8,16 +8,20 @@ public class MenuButtonUtilities: MonoBehaviour
     public GameObject ToggleHideObject=null;
     public bool ShouldAffectShipControls = false;
     public ShipMovementScript movementScript=null; //Stored reference if we have a movement script
+    public bool hasAudio = true;
     public void LoadScene()
     {
+        if (hasAudio) AudioManager.PlayButtonPositive();
         SceneManager.LoadScene(SceneToLoad);
     }
     public void QuitGame()
     {
+        if(hasAudio) AudioManager.PlayButtonNegative();
         Application.Quit();
     }
     public void SaveReplay()//I'm just gonna assume I'm not dumb enough to try and save a replay on the main menu. But if I am, it's not very large.
     {
+        if (hasAudio) AudioManager.PlayButtonPositive();
         ReplayWriter.Instance.TryForceReplayWrite();
     }
     public void ToggleHideMenu(bool hideCursorOnHide=true)
@@ -26,6 +30,7 @@ public class MenuButtonUtilities: MonoBehaviour
         {
             if (ToggleHideObject.activeSelf) //For this limited usecase, this is enough.
             {
+                if (hasAudio) AudioManager.PlayButtonNegative();
                 ToggleHideObject.SetActive(false);
                 if (hideCursorOnHide)
                 {
@@ -39,6 +44,7 @@ public class MenuButtonUtilities: MonoBehaviour
             else
             {
                 ToggleHideObject.SetActive(true);
+                if (hasAudio) AudioManager.PlayButtonPositive();
                 Cursor.lockState = CursorLockMode.None;//Fallback so we don't forget to deactivate cursor locks.
                 if (ShouldAffectShipControls && movementScript != null)
                 {
@@ -49,6 +55,7 @@ public class MenuButtonUtilities: MonoBehaviour
     }
     public void RestartThisLevel()
     {
+        AudioManager.PlayButtonPositive();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

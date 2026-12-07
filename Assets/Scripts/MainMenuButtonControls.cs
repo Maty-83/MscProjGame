@@ -17,6 +17,7 @@ public class MainMenuButtonControls : MonoBehaviour
     private ControlsType CachedControlsType = ControlsType.PitchYawOnMouse;
     private ControlsPreset CachedPresetType = ControlsPreset.ElitePitchAndYawFA;
     public bool cycleDown = false;
+    public bool hasAudio = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -79,6 +80,7 @@ public class MainMenuButtonControls : MonoBehaviour
     }
     public void OnButtonPressed()
     {
+        if (hasAudio) AudioManager.PlayButtonPositive();
         switch (SettingType)
         {
             case SettingType.Controls:

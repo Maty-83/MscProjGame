@@ -23,11 +23,13 @@ public class StartUI : MonoBehaviour
         {                       
             CountdownText.transform.DOScale(Vector3.one*0.5f, 0.5f).SetUpdate(true);
             CountdownText.text = seconds.ToString();
+            AudioManager.PlayCountdownBeep();
             seconds--;
             yield return new WaitForSecondsRealtime(1);
             CountdownText.transform.localScale = Vector3.one;
         }
         CountdownText.text = "START!";
+        AudioManager.PlayStartBeep();
         Time.timeScale = 1f;
         if (timer != null) timer.StartTimer();
         CountdownText.transform.DOScale(Vector3.one * 0.5f, 0.5f);

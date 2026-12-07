@@ -189,6 +189,8 @@ public class LevelManager : MonoBehaviour
         {
             Finished = true;
             var timer=Timer.GetShipTimer();
+            AudioManager.PlayFinishApplause();
+            AudioManager.PlayCheckpointFlash();
             if(timer != null)
             {
                 timer.PauseTimer();

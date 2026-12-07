@@ -10,14 +10,11 @@ public class Checkpoint : MonoBehaviour
     public float TimePassedInBestAttempt = -1;//TODO: Make Functional later: float for best time in replay we load at start once replay/logging system is functional
     public GameObject ChildTrigger; //Our child GameObject that serves as a trigger.
 
-    private AudioSource audioSource;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         if (UseAutomaticRank) LevelManager.Instance.AddCheckpointToList(this);
         else LevelManager.Instance.AddCheckpointToList(this, (int)RankInSequence);
-        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -37,7 +34,7 @@ public class Checkpoint : MonoBehaviour
     {
         if (CanPass())
         {
-            audioSource.Play();
+            AudioManager.PlayCheckpointFlash();
             return LevelManager.Instance.SetCheckpointLevelComplete(this);            
         }
         return false;
