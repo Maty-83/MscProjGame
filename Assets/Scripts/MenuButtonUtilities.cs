@@ -11,7 +11,11 @@ public class MenuButtonUtilities: MonoBehaviour
     public bool hasAudio = true;
     public void LoadScene()
     {
-        if (hasAudio) AudioManager.PlayButtonPositive();
+        if (hasAudio)
+        {
+            if (SceneToLoad == "MainMenu") AudioManager.PlayButtonNegative();
+            else AudioManager.PlayButtonPositive();
+        }
         SceneManager.LoadScene(SceneToLoad);
     }
     public void QuitGame()

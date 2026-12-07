@@ -36,10 +36,12 @@ public class HideUnhideUIElements : MonoBehaviour
             if (hidden)
             {
                 textToChange.text= hiddenText;
+                AudioManager.PlayButtonNegative();
             }
             else
             {
                 textToChange.text = unhiddenText;
+                AudioManager.PlayButtonPositive();
             }
         }
     }
