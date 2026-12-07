@@ -496,10 +496,7 @@ Initial notes about diploma thesis:
 				>Could cut this for RCS https://pixabay.com/music/ambient-space-travellinx27-low-rumble-295793/
 					
 			>Race sountracks (Music is important):
-				>https://freesound.org/people/FoolBoyMedia/sounds/237089/ (Non-commercial, so not ideal)
-				>https://pixabay.com/music/techno-trance-nebula-636226/ (Sort of more chill, IDK if I want it)
-				>https://pixabay.com/music/synthwave-big-race-555766/ (Also maybe?)
-				
+
 			>Checkpoints:
 				>Camera flash sound is the best for this IMO. https://pixabay.com/sound-effects/technology-camera-flash-494027/
 				
@@ -510,6 +507,12 @@ Initial notes about diploma thesis:
 	
 	>Optional TODO for later:
 		>Cut the audio properly, so there are no pauses or such.
+		
+	>If I re-use my prototype level for one of the level types, these are the times to give it:
+		>AT: 34.069
+		>Gold: 36.000
+		>Silver: 39.000
+		>Bronze: 45.000
 	
 	>TODO BEFORE PUBLISH: DO NOT FORGET TO TURN OFF PRECISE TRACKING TOGGLE
 	

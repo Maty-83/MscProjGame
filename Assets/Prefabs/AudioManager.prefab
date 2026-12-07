@@ -706,9 +706,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 367cdd44629885047ac0ace8dd370b5f, type: 3}
   - {fileID: 8300000, guid: 1911488eef8848f4b8ce7e4c7952be06, type: 3}
   - {fileID: 8300000, guid: 6887618815ba968459711ea810e3a51a, type: 3}
+  - {fileID: 8300000, guid: 32bcc8490fbc39540b955c434caa3da0, type: 3}
+  - {fileID: 8300000, guid: 592ff77ced8bf14479bce9d4cd713d5e, type: 3}
   musicSource: {fileID: 6551752645037718797}
-  randomizeMusic: 0
-  musicVolume: 0.5
+  randomizeMusic: 1
+  musicVolume: 0.25
   mutedSFX: 0
   mutedMusic: 0
 --- !u!1 &6586342350872798219
