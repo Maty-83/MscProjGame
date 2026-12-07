@@ -62,4 +62,9 @@ public class MenuButtonUtilities: MonoBehaviour
         AudioManager.PlayButtonPositive();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+    private void Start()
+    {
+        var instance=AudioManager.Instance;
+    }
 }

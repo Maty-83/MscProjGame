@@ -702,9 +702,13 @@ MonoBehaviour:
   finishApplause: {fileID: 6171136205583695415}
   buttonPositive: {fileID: 5781956850105666086}
   buttonNegative: {fileID: 2015841828393736254}
-  musicClips: []
-  musicSource: {fileID: 0}
+  musicClips:
+  - {fileID: 8300000, guid: 367cdd44629885047ac0ace8dd370b5f, type: 3}
+  - {fileID: 8300000, guid: 1911488eef8848f4b8ce7e4c7952be06, type: 3}
+  - {fileID: 8300000, guid: 6887618815ba968459711ea810e3a51a, type: 3}
+  musicSource: {fileID: 6551752645037718797}
   randomizeMusic: 0
+  musicVolume: 0.5
   mutedSFX: 0
   mutedMusic: 0
 --- !u!1 &6586342350872798219
