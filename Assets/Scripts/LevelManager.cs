@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.ComponentModel;
+using UnityEditor.PackageManager;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -20,7 +23,14 @@ public class LevelManager : MonoBehaviour
     }
     void Awake()
     {
-        instance = this; //In case we accidentally have one in the scene, this should ensure correctly setting it.
+        if (instance == null)
+        {
+            instance = this; //In case we have one in the scene, this should ensure correctly setting it.
+        }
+        else
+        {
+            Destroy(this);
+        }
     }
     #endregion
 
@@ -204,10 +214,65 @@ public class LevelManager : MonoBehaviour
 
     #endregion
 
+
+    #region Time Management
+    public List<float> medalTimes= new List<float>() {0,0,0,0 };
+
+    public void SetUpMedals()
+    {
+        //TODO for future, if we have a track system properly implemented: You'd get the medals algorithmically here, from the track file.
+        //For now, we just set it directly for the level
+        if (SceneManager.GetActiveScene().name == "LevelTestScene")
+        {
+            medalTimes = new List<float>() { 34.069f, 37, 40, 45 };
+        }
+        medalTimes.Sort();
+    }
+
+    public void GetAchievedMedalAndNextTime(float time, out string medal, out float nextTime)
+    {
+        if (medalTimes.Count != 4)
+        {
+            medal = "Error!";
+            nextTime = 0;
+            return;
+        }
+
+        if (time < medalTimes[0])
+        {
+            medal = "AUTHOR!!!";
+            nextTime = 0;
+            return;
+        }
+        if (time < medalTimes[1])
+        {
+            medal = "Gold!";
+            nextTime = medalTimes[0];
+            return;
+        }
+        if (time < medalTimes[2])
+        {
+            medal = "Silver";
+            nextTime= medalTimes[1];
+            return;
+        }
+        if(time < medalTimes[3])
+        {
+            medal = "Bronze";
+            nextTime = medalTimes[2];
+            return;
+        }
+        medal = "None :(";
+        nextTime = medalTimes[3];
+        return;
+    }
+
+    #endregion
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        SetUpMedals();
     }
 
     // Update is called once per frame
