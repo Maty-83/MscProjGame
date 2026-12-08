@@ -391,6 +391,20 @@ public class ControlsCarrier : MonoBehaviour
                 input.SwitchCurrentActionMap("Primary KB-only");
                 break;
         }
+
+        if (!Application.isEditor)//TODO: Very bad, horrible, awful code, but needed to build it today. Remove later.
+        {
+            if (controlsType == ControlsType.PitchYawOnMouse)
+            {
+                movementScript.pitchSensitivity *= (1f / 0.55f);
+                movementScript.yawSensitivity *= (1f / 0.55f);
+            }
+            if (controlsType == ControlsType.PitchRollOnMouse)
+            {
+                movementScript.pitchSensitivity *= (1f / 0.55f);
+                movementScript.rollSensitivity -= (1f / 0.55f);
+            }
+        }
     }
 
     public void GetCurrentControlBinds(AxisType axis, out string positive, out string negative)

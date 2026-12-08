@@ -505,14 +505,10 @@ Initial notes about diploma thesis:
 			>As such, a manager was necessary instead of trigger scripting
 	
 	
+	>TODO for later: Replace the horrible, very bad direct mouse input implementation for input sensitivity multiplication of mouse inputs.
+	
 	>Optional TODO for later:
 		>Cut the audio properly, so there are no pauses or such.
-		
-	>If I re-use my prototype level for one of the level types, these are the times to give it:
-		>AT: 34.069
-		>Gold: 37.000
-		>Silver: 40.000
-		>Bronze: 45.000
 	
 	>TODO BEFORE PUBLISH: DO NOT FORGET TO TURN OFF PRECISE TRACKING TOGGLE
 	
