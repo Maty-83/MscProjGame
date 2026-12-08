@@ -510,8 +510,8 @@ Initial notes about diploma thesis:
 		
 	>If I re-use my prototype level for one of the level types, these are the times to give it:
 		>AT: 34.069
-		>Gold: 36.000
-		>Silver: 39.000
+		>Gold: 37.000
+		>Silver: 40.000
 		>Bronze: 45.000
 	
 	>TODO BEFORE PUBLISH: DO NOT FORGET TO TURN OFF PRECISE TRACKING TOGGLE

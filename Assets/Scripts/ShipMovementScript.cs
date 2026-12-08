@@ -73,6 +73,16 @@ public class ShipMovementScript: MonoBehaviour
     [Header("Control Settings")]
     public float maxAccumulation = 100; //Governs between which values pitch/yaw/roll over frames will be clamped
     public float accumulationToFullThrottle = 100;//Determines much accumulated input is needed to reach full throttle.
+
+    [Header("Sound")]
+    public AudioSource MainEngineSource;
+    public AudioSource RCSSource;
+    public float MainEngineMinPitch = 0.5f;
+    public float MainEngineMaxPitch = 1f;
+    public float RCSMinPitch = 0.5f;
+    public float RCSMaxPitch = 1f;
+    public float volume = 0.5f;
+
     [Header("Debug")]
     public bool logInputs = false;
     public bool logAppliedRotAcc = false;
@@ -102,7 +112,13 @@ public class ShipMovementScript: MonoBehaviour
 
     private InputAction spaceBrake;
     public bool LastFrameSpaceBrakeApplied { get; private set; } = false;
+    /// <summary>
+    /// Gets last frame's rotation input percentages. If throttle, the percent on the throttle. (Order: Roll, Yaw, Pitch)
+    /// </summary>
     public Vector3 LastFrameRotInputPercent {  get; private set; } = new Vector3();
+    /// <summary>
+    /// Gets last frame's input percentages. If throttle, the percent set on throttle. (Order: Thrust, Vertical, Lateral)
+    /// </summary>
     public Vector3 LastFrameLinInputPercent { get; private set; }= new Vector3();
     /// <summary>
     /// Gets percent of used rotation accel last physics frame in each axis (Order: Roll, Yaw, Pitch)
@@ -130,6 +146,7 @@ public class ShipMovementScript: MonoBehaviour
         //Then we load the newly set action map.
         currentMap = playerInput.currentActionMap;
         ReloadInputBindings();
+        SetSoundProperties();
     }
 
     // Update is called once per frame
@@ -144,6 +161,13 @@ public class ShipMovementScript: MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked; //If we can control the ship, hide the cursor
         }
 
+        ProcessUpdateInputActions();
+
+
+    }
+
+    public void ProcessUpdateInputActions()
+    {
         if (resetAction.WasPressedThisFrame())
         {
             Cursor.lockState = CursorLockMode.None;
@@ -155,11 +179,11 @@ public class ShipMovementScript: MonoBehaviour
             {
                 //Do nothing, menu automatically activates.
             }
-            else if (pauseMenu!=null)
+            else if (pauseMenu != null)
             {
                 pauseMenu.ToggleHideMenu();
             }
-            else 
+            else
             {
                 Cursor.lockState = CursorLockMode.None;
                 SceneManager.LoadScene("MainMenu");
@@ -176,6 +200,64 @@ public class ShipMovementScript: MonoBehaviour
                 finishMenu.SetActive(true);
             }
         }
+    }
+
+    public void SetSoundProperties()
+    {
+        //Main engine:
+        float mainAudioPitch=MainEngineMinPitch+Mathf.Abs(LastFrameExecutedAcceleration.x)*(MainEngineMaxPitch-MainEngineMinPitch);
+        if (thrustControlType == AxisControlType.Throttle)
+        {
+            mainAudioPitch = Mathf.Max(mainAudioPitch, MainEngineMinPitch + Mathf.Abs(LastFrameLinInputPercent.x) * (MainEngineMaxPitch - MainEngineMinPitch));
+        }
+        MainEngineSource.pitch = mainAudioPitch;
+
+        if( LastFrameExecutedAcceleration.x>0 || (thrustControlType==AxisControlType.Throttle && LastFrameLinInputPercent.x>0))
+        {
+            MainEngineSource.volume = volume;
+        }
+        else
+        {
+            MainEngineSource.volume = 0;
+        }
+
+        //TODO: RCS.
+        float vT = Mathf.Abs(LastFrameExecutedAcceleration.y);
+        if (verticalControlType == AxisControlType.Throttle)
+        {
+            vT = Mathf.Max(vT, Mathf.Abs(LastFrameLinInputPercent.y));
+        }
+        float lT = Mathf.Abs(LastFrameExecutedAcceleration.z);
+        if (lateralControlType == AxisControlType.Throttle)
+        {
+            lT = Mathf.Max(lT, Mathf.Abs(LastFrameLinInputPercent.z));
+        }
+        float rT = Mathf.Abs(LastFrameExecutedRotation.x);
+        if(rollControlType == AxisControlType.Throttle)
+        {
+            rT=Mathf.Max(rT, Mathf.Abs(LastFrameRotInputPercent.x));
+        }
+        float yT = Mathf.Abs(LastFrameExecutedRotation.y);
+        if(yawControlType == AxisControlType.Throttle)
+        {
+            yT = Mathf.Max(yT, Mathf.Abs(LastFrameRotInputPercent.y));
+        }
+        float pT=Mathf.Abs(LastFrameExecutedRotation.z);
+        if(pitchControlType == AxisControlType.Throttle)
+        {
+            pT = Mathf.Max(pT, Mathf.Abs(LastFrameRotInputPercent.z));
+        }
+        float tot = Mathf.Clamp(vT + lT + rT + yT + pT, 0, 1);
+        float RCSPitch = RCSMinPitch + tot * (RCSMaxPitch - RCSMinPitch);
+        if (tot == 0)
+        {
+            RCSSource.volume = 0;
+        }
+        else
+        {
+            RCSSource.volume = volume;
+        }
+        RCSSource.pitch = RCSPitch;
     }
     /// <summary>
     /// Reloads set input bindings from the current action map.
