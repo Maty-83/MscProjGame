@@ -30,7 +30,7 @@ public class AudioManager : MonoBehaviour
         {
             if (instance == null)
             {
-                GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/AudioManager.prefab");
+                GameObject go = Resources.Load<GameObject>("AudioManager");
                 instance=Instantiate(go, Vector3.zero, Quaternion.identity).GetComponent<AudioManager>();//Instantiate the GO in world-space and grab its AudioManager
             }
             return instance;

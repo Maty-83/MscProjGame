@@ -1,14 +1,11 @@
-using DG.Tweening.Core.Easing;
 using System;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using TMPro;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.Rendering.DebugUI;
+
 
 
 public enum StabilizationType
@@ -71,7 +68,7 @@ public class ControlsCarrier : MonoBehaviour
         {
             instance = this;
             if(BindingsCollection == null){
-                BindingsCollection = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/IA_Base.inputactions");//Hard-coded so Singleton pattern works out the box.
+                BindingsCollection = Resources.Load<InputActionAsset>("IA_Base");//Hard-coded so Singleton pattern works out the box.
             }
             DontDestroyOnLoad(gameObject);
         }
@@ -431,7 +428,7 @@ public class ControlsCarrier : MonoBehaviour
     {
         if (BindingsCollection == null)
         {
-            BindingsCollection = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/IA_Base.inputactions");//We default to our inputactionasset if BindingsCollection doesn't exist.
+            BindingsCollection = Resources.Load<InputActionAsset>("IA_Base.inputactions");//We default to our inputactionasset if BindingsCollection doesn't exist.
         }
         switch (controlsType)
         {
