@@ -222,7 +222,7 @@ public class LevelManager : MonoBehaviour
         //For now, we just set it directly for the level
         if (SceneManager.GetActiveScene().name == "LevelTestScene")
         {
-            medalTimes = new List<float>() { 34.069f, 37, 40, 45 };
+            medalTimes = new List<float>() { 32.159f, 36, 39, 45 };
         }
         medalTimes.Sort();
     }
