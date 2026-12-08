@@ -1,6 +1,5 @@
-using System.Net;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class MouseDirIndicator : MonoBehaviour
 {
@@ -8,7 +7,7 @@ public class MouseDirIndicator : MonoBehaviour
     public GameObject RollTarget;
     public GameObject PitchTarget;
     public Renderer TransparencyTargetRenderer;
-    private Material TransparencyTarget;
+    private MaterialPropertyBlock mbp;
     public ShipMovementScript ShipMovementScript;
     public float xOffsetMult = 0.15f;
     public float yOffsetMult = 0.1f;
@@ -18,12 +17,14 @@ public class MouseDirIndicator : MonoBehaviour
     public float PitchDegAtMaxOffset = 100f;
     public Color EmissionColorBase = new Color(0, 191f / 255f, 0);
     private Vector3 basePos;
-
+    private LocalKeyword kw;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         basePos=transform.localPosition;
-        TransparencyTarget=TransparencyTargetRenderer.material;
+        /*mbp=new MaterialPropertyBlock();
+        TransparencyTargetRenderer.SetPropertyBlock(mbp);
+        */
     }
 
     // Update is called once per frame
@@ -92,18 +93,20 @@ public class MouseDirIndicator : MonoBehaviour
     }
     public void SetTransparencyFromOffsets(float xOffset, float yOffset)
     {
-        //If we move
+        return;
+
+        /*//If we move
         var offFrac = Mathf.Sqrt(xOffset * xOffset + yOffset * yOffset);
         
         var intensity=Mathf.Clamp((MinIntensity+ offFrac*((MaxIntensity-MinIntensity)/OffsetFracToMaxIntensity)), MinIntensity, MaxIntensity);
-        TransparencyTarget.EnableKeyword("_EMISSION");
-        TransparencyTarget.SetColor("_EmissionColor", EmissionColorBase * Mathf.Pow(2, intensity));//This I'm not sure about, it depends on the render pipelines.
-        RendererExtensions.UpdateGIMaterials(TransparencyTargetRenderer);
+
+        mbp = new MaterialPropertyBlock();
+        mbp.SetColor("_EmissionColor", EmissionColorBase * Mathf.Pow(2, intensity));//This I'm not sure about, it depends on the render pipelines.
+        TransparencyTargetRenderer.SetPropertyBlock(mbp);*/
     }
     public float AngleFromOffset(float xOffset, float yOffset)
     {
         float angleRad = Mathf.Atan2(yOffset, xOffset);
-
         // Convert to degrees: -180 to 180
         float angleDeg = angleRad * (180.0f / Mathf.PI);
         return angleDeg;
