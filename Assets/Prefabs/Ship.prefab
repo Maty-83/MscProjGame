@@ -5510,13 +5510,13 @@ MonoBehaviour:
   verticalSensitivity: 1
   maxAccumulation: 100
   accumulationToFullThrottle: 100
-  MainEngineSource: {fileID: 0}
-  RCSSource: {fileID: 0}
-  MainEngineMinPitch: 0.5
-  MainEngineMaxPitch: 1
-  RCSMinPitch: 0.5
-  RCSMaxPitch: 1
-  volume: 0.5
+  MainEngineSource: {fileID: 8692400936176433341}
+  RCSSource: {fileID: 8680496718139808139}
+  MainEngineMinPitch: 1
+  MainEngineMaxPitch: 1.5
+  RCSMinPitch: 1
+  RCSMaxPitch: 2
+  volume: 0.3
   logInputs: 0
   logAppliedRotAcc: 0
   logAppliedLinAcc: 0

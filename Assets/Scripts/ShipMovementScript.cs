@@ -77,10 +77,10 @@ public class ShipMovementScript: MonoBehaviour
     [Header("Sound")]
     public AudioSource MainEngineSource;
     public AudioSource RCSSource;
-    public float MainEngineMinPitch = 0.5f;
-    public float MainEngineMaxPitch = 1f;
-    public float RCSMinPitch = 0.5f;
-    public float RCSMaxPitch = 1f;
+    public float MainEngineMinPitch = 1f;
+    public float MainEngineMaxPitch = 1.5f;
+    public float RCSMinPitch = 1f;
+    public float RCSMaxPitch = 1.5f;
     public float volume = 0.5f;
 
     [Header("Debug")]
@@ -146,7 +146,6 @@ public class ShipMovementScript: MonoBehaviour
         //Then we load the newly set action map.
         currentMap = playerInput.currentActionMap;
         ReloadInputBindings();
-        SetSoundProperties();
     }
 
     // Update is called once per frame
@@ -162,8 +161,7 @@ public class ShipMovementScript: MonoBehaviour
         }
 
         ProcessUpdateInputActions();
-
-
+        SetSoundProperties();
     }
 
     public void ProcessUpdateInputActions()
@@ -205,14 +203,16 @@ public class ShipMovementScript: MonoBehaviour
     public void SetSoundProperties()
     {
         //Main engine:
-        float mainAudioPitch=MainEngineMinPitch+Mathf.Abs(LastFrameExecutedAcceleration.x)*(MainEngineMaxPitch-MainEngineMinPitch);
+        float mainAudioPitch=MainEngineMinPitch+LastFrameExecutedAcceleration.x* LastFrameExecutedAcceleration.x * (MainEngineMaxPitch-MainEngineMinPitch);
         if (thrustControlType == AxisControlType.Throttle)
         {
-            mainAudioPitch = Mathf.Max(mainAudioPitch, MainEngineMinPitch + Mathf.Abs(LastFrameLinInputPercent.x) * (MainEngineMaxPitch - MainEngineMinPitch));
+            var velocityInDirs = GetVelocityInDirs();
+            var frac = velocityInDirs.x/maxVel * velocityInDirs.x/maxVel;
+            mainAudioPitch = (MainEngineMinPitch + frac * (MainEngineMaxPitch - MainEngineMinPitch));
         }
         MainEngineSource.pitch = mainAudioPitch;
-
-        if( LastFrameExecutedAcceleration.x>0 || (thrustControlType==AxisControlType.Throttle && LastFrameLinInputPercent.x>0))
+        //Using the pitch itself isn't perfect, but works.
+        if( mainAudioPitch!=MainEngineMinPitch || (thrustControlType==AxisControlType.Throttle && LastFrameLinInputPercent.x>0))
         {
             MainEngineSource.volume = volume;
         }
@@ -248,8 +248,9 @@ public class ShipMovementScript: MonoBehaviour
             pT = Mathf.Max(pT, Mathf.Abs(LastFrameRotInputPercent.z));
         }
         float tot = Mathf.Clamp(vT + lT + rT + yT + pT, 0, 1);
-        float RCSPitch = RCSMinPitch + tot * (RCSMaxPitch - RCSMinPitch);
-        if (tot == 0)
+        float RCSPitch = RCSMinPitch + tot*tot * (RCSMaxPitch - RCSMinPitch);
+
+        if (tot < 0.01f)
         {
             RCSSource.volume = 0;
         }
@@ -257,6 +258,7 @@ public class ShipMovementScript: MonoBehaviour
         {
             RCSSource.volume = volume;
         }
+
         RCSSource.pitch = RCSPitch;
     }
     /// <summary>
@@ -275,6 +277,13 @@ public class ShipMovementScript: MonoBehaviour
         spaceBrake = currentMap.FindAction("Reset Throttles/Spacebrake", true);
         Debug.Log("Reloading input bindings");
     }
+
+    public Vector3 GetVelocityInDirs()
+    {
+        return Quaternion.Inverse(rb.rotation) * rb.linearVelocity;
+    }
+
+
     /// <summary>
     /// Return current Input System inputs for the main 6 DOF controls.
     /// </summary>
@@ -489,7 +498,7 @@ public class ShipMovementScript: MonoBehaviour
     private void ApplyLinearVelChanges()
     {
         //Rotate our velocity system to local space
-        var velocityInDirs = Quaternion.Inverse(rb.rotation) * rb.linearVelocity;
+        var velocityInDirs = GetVelocityInDirs();
 
         //Forward/Back axis
         float thrustAccel = 0f;
@@ -644,7 +653,7 @@ public class ShipMovementScript: MonoBehaviour
         LastFrameSpaceBrakeApplied = true;
 
         Vector3 localAngularVelocity = transform.InverseTransformDirection(rb.angularVelocity); //P=Z, R=X, Y=Y
-        var velocityInDirs = Quaternion.Inverse(rb.rotation) * rb.linearVelocity;
+        var velocityInDirs = GetVelocityInDirs();
         //PITCH
         if (pitchControlType == AxisControlType.Throttle)
         {            
