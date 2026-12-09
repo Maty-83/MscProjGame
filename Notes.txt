@@ -503,9 +503,12 @@ Initial notes about diploma thesis:
 		
 		>Often times, we may wish to play sounds that stay playing between scenes.
 			>As such, a manager was necessary instead of trigger scripting
-	
+		
+	>More sharing and responses:
+		>Consider Descent: FreeSpace controls? (Likely not, too expansive, KB-only).. Could be added into custom settings.
 	
 	>TODO for later: Replace the horrible, very bad direct mouse input implementation for input sensitivity multiplication of mouse inputs.
+		>Add a proper setting for it (As it's a hardware-level difference)
 	
 	>Optional TODO for later:
 		>Cut the audio properly, so there are no pauses or such.

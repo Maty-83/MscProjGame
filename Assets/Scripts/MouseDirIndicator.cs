@@ -7,7 +7,7 @@ public class MouseDirIndicator : MonoBehaviour
     public GameObject RollTarget;
     public GameObject PitchTarget;
     public Renderer TransparencyTargetRenderer;
-    private MaterialPropertyBlock mbp;
+    private Material TransparencyTarget;
     public ShipMovementScript ShipMovementScript;
     public float xOffsetMult = 0.15f;
     public float yOffsetMult = 0.1f;
@@ -22,9 +22,7 @@ public class MouseDirIndicator : MonoBehaviour
     void Start()
     {
         basePos=transform.localPosition;
-        /*mbp=new MaterialPropertyBlock();
-        TransparencyTargetRenderer.SetPropertyBlock(mbp);
-        */
+        TransparencyTarget = TransparencyTargetRenderer.material;
     }
 
     // Update is called once per frame
@@ -93,16 +91,14 @@ public class MouseDirIndicator : MonoBehaviour
     }
     public void SetTransparencyFromOffsets(float xOffset, float yOffset)
     {
-        return;
-
-        /*//If we move
+        //If we move
         var offFrac = Mathf.Sqrt(xOffset * xOffset + yOffset * yOffset);
         
         var intensity=Mathf.Clamp((MinIntensity+ offFrac*((MaxIntensity-MinIntensity)/OffsetFracToMaxIntensity)), MinIntensity, MaxIntensity);
 
-        mbp = new MaterialPropertyBlock();
-        mbp.SetColor("_EmissionColor", EmissionColorBase * Mathf.Pow(2, intensity));//This I'm not sure about, it depends on the render pipelines.
-        TransparencyTargetRenderer.SetPropertyBlock(mbp);*/
+        TransparencyTarget.EnableKeyword("_EMISSION");
+        TransparencyTarget.SetColor("_EmissionColor", EmissionColorBase * Mathf.Pow(2, intensity));//This I'm not sure about, it depends on the render pipelines.
+        RendererExtensions.UpdateGIMaterials(TransparencyTargetRenderer);
     }
     public float AngleFromOffset(float xOffset, float yOffset)
     {
